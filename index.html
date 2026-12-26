@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'sha256-IfNEuyX8lhusW4Uvjl5nqWVY1xCpR3eR9l6+TIn9OQE=' 'sha256-VWXU0d0RoiG53bOeiwHpvpo0BKsnGPvtoYP0Pj5gM7Y=' https://www.gstatic.com/firebasejs/10.12.2/ https://apis.google.com https://*.asia-southeast1.firebasedatabase.app; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'sha256-IfNEuyX8lhusW4Uvjl5nqWVY1xCpR3eR9l6+TIn9OQE=' 'sha256-8jfOfYEL4+tkzSeK6wUdyBwFn4/6MUmixb44oWC0JJ4=' https://www.gstatic.com/firebasejs/10.12.2/ https://apis.google.com https://*.asia-southeast1.firebasedatabase.app; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex,nofollow">
@@ -108,33 +108,50 @@ footer .out{display:inline-flex; align-items:center; min-height:40px; margin-top
    세 칸짜리 표뿐이라 자리가 있으면 그대로 한 줄이다. 지난 회차에도 듣게 발행 쪽이 아니라 여기서 한다 */
 .wrap[data-kind="amazon"] td.num{white-space:normal}
 /* 조사 보고서는 넓은 화면(태블릿 가로)에서 폭을 더 쓴다 — 표가 820px 안에서 잘리는데 양옆이 비어 있었다 (2026-12-26 U2) */
-@media (min-width:1000px){ .wrap[data-kind="research"]{max-width:1080px} }
+@media (min-width:1000px){ .wrap[data-kind="research"],.wrap[data-kind="weekly"]{max-width:1080px} }
+/* 종류 탭이 넷이 되어(2026-12-26 주간 종합) 접은 화면에서 한 줄에 다 들어가게 좁은 화면에서만 옆 여백을 조금 줄인다 */
+@media (max-width:480px){ nav.tabs{gap:5px} nav.tabs a{padding:0 10px} }
+/* 「최신」 옆의 며칠 전 표시 (I5) */
+.bar .now .ago{margin-left:5px; font-size:12.5px}
+/* 절 바로가기 줄 (I4) — 제목 아래 한 줄. 좁은 화면에서는 옆으로 밀어 보고, 넓으면 줄을 바꾼다 */
+.jump{display:flex; gap:6px; margin:0 0 12px; overflow-x:auto; scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:0 0 auto; display:inline-flex; align-items:center; min-height:40px; padding:0 12px; border-radius:999px; border:1px solid var(--line);
+  color:var(--text); font-size:13.5px; white-space:nowrap; cursor:pointer; text-decoration:none}
+@media (min-width:800px){ .jump{flex-wrap:wrap; overflow:visible} }
+#body > section.card{scroll-margin-top:8px}
+/* 본문 끝의 이전·다음 줄 (I4) — 위 줄과 같은 모양, 옆 회차의 날짜를 작게 붙인다 */
+.bar.end{margin:14px 0 4px}
+.bar.end a .d{margin:0 0 0 6px; font-size:12.5px; font-weight:400; color:var(--muted)}
+.bar.end a .d.l{margin:0 6px 0 0}
+/* 「지난 회차」 목록의 한 줄 요약 (I4) — 두 줄까지 */
+.arch .hl{display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; margin-top:3px; font-size:13.5px; line-height:1.45; color:var(--muted)}
 
 /* ── 넓은 표를 좁은 화면(800px 아래)에서 행마다 카드로 쌓는다 (2026-12-26 U1 — 사용자가 시안 A 를 고름) ──
    어느 표를 쌓는지는 아래 스크립트의 shapeTables 가 정해 .tw 에 stack 을 붙인다. 표 태그는 그대로 두고 여기 CSS 만 모양을 바꾼다.
    800px 부터는 아무것도 바뀌지 않는다(보통 표) — 칸 이름 꼬리표(span.th)는 숨는다 */
 td .th{display:none}
-.stack td.d-up{color:var(--up); font-weight:700}
-.stack td.d-down{color:var(--down); font-weight:700}
-.stack td.d-flat{color:var(--muted); font-weight:700}
+.stack td.d-up,.maybe td.d-up{color:var(--up); font-weight:700}
+.stack td.d-down,.maybe td.d-down{color:var(--down); font-weight:700}
+.stack td.d-flat,.maybe td.d-flat{color:var(--muted); font-weight:700}
 @media (max-width:799px){
   .tw.stack{overflow:visible}
-  .stack table,.stack tbody{display:block}
-  .stack thead{display:none}
-  .stack tr{display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; padding:13px 2px; border-bottom:1px solid var(--line)}
-  .stack tr:last-child{border-bottom:0}
-  .stack td{display:block; padding:0; border:0; min-width:0; text-align:left}
-  .stack td:first-child{font-weight:700; font-size:16.5px; margin-right:2px}
+  .tw.stack table,.tw.stack tbody{display:block}
+  .tw.stack thead{display:none}
+  .tw.stack tr{display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; padding:13px 2px; border-bottom:1px solid var(--line)}
+  .tw.stack tr:last-child{border-bottom:0}
+  .tw.stack td{display:block; padding:0; border:0; min-width:0; text-align:left}
+  .tw.stack td:first-child{font-weight:700; font-size:16.5px; margin-right:2px}
   /* 짧은 칸(방향·순위·종가·등락)은 제목 줄에 알약으로 */
-  .stack td:not(.f):not(:first-child){order:1; background:var(--chip); border-radius:13px; padding:1px 10px; font-size:14px;
+  .tw.stack td:not(.f):not(:first-child){order:1; background:var(--chip); border-radius:13px; padding:1px 10px; font-size:14px;
     font-variant-numeric:tabular-nums}
-  .stack td:not(.f) .th{display:inline; margin-right:5px; font-size:12px; color:var(--muted); font-weight:600}
+  .tw.stack td:not(.f) .th{display:inline; margin-right:5px; font-size:12px; color:var(--muted); font-weight:600}
   /* 비어 있는 짧은 칸은 알약을 그리지 않는다 */
-  .stack td.e{display:none}
+  .tw.stack td.e{display:none}
   /* 글이 든 칸은 칸 이름을 달고 그 아래에. 자리가 넉넉하면(펼친 화면) 둘씩 나란히 */
-  .stack td.f{order:2; flex:1 1 300px; font-size:15px; align-self:flex-start}
-  .stack td.f.long{flex-basis:100%}
-  .stack td.f .th{display:block; font-size:12px; color:var(--muted); font-weight:600; margin-bottom:1px}
+  .tw.stack td.f{order:2; flex:1 1 300px; font-size:15px; align-self:flex-start}
+  .tw.stack td.f.long{flex-basis:100%}
+  .tw.stack td.f .th{display:block; font-size:12px; color:var(--muted); font-weight:600; margin-bottom:1px}
   /* 「실적 방향 종합」 표: 한 줄 요약(이름 + 알약)만 보이고, 줄을 누르면 글 칸이 펼쳐진다 (시안 C). 첫 줄은 펼쳐 둔다 */
   .tw.fold tr{cursor:pointer; min-height:48px}
   .tw.fold td:first-child::before{content:'▸'; display:inline-block; width:1.1em; color:var(--muted); transition:transform .15s}
@@ -145,13 +162,32 @@ td .th{display:none}
      최소 폭(8em·15em)의 합 때문에 화면보다 100~400px 넓었다. 낱말 단위로 줄을 바꾸니(keep-all) 칸이 한 글자 폭으로 눌리지는 않는다 */
   .tw:not(.stack) td.mid,.tw:not(.stack) td.long{min-width:0}
 }
+/* 800px 부터는 보통 표가 기본이다. 다만 본문 폭을 넓혀도 화면에 안 들어가는 표(일곱 칸짜리 국가별 표, 태블릿을 세워 든 화면의 다섯 칸 표)는
+   옆으로 잘리는 대신 그 표만 같은 카드 모양으로 쌓는다 — fitTables 가 재서 .over 를 붙인다 */
+  .tw.over{overflow:visible}
+  .tw.over table,.tw.over tbody{display:block}
+  .tw.over thead{display:none}
+  .tw.over tr{display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; padding:13px 2px; border-bottom:1px solid var(--line)}
+  .tw.over tr:last-child{border-bottom:0}
+  .tw.over td{display:block; padding:0; border:0; min-width:0; text-align:left}
+  .tw.over td:first-child{font-weight:700; font-size:16.5px; margin-right:2px}
+  /* 짧은 칸(방향·순위·종가·등락)은 제목 줄에 알약으로 */
+  .tw.over td:not(.f):not(:first-child){order:1; background:var(--chip); border-radius:13px; padding:1px 10px; font-size:14px;
+    font-variant-numeric:tabular-nums}
+  .tw.over td:not(.f) .th{display:inline; margin-right:5px; font-size:12px; color:var(--muted); font-weight:600}
+  /* 비어 있는 짧은 칸은 알약을 그리지 않는다 */
+  .tw.over td.e{display:none}
+  /* 글이 든 칸은 칸 이름을 달고 그 아래에. 자리가 넉넉하면(펼친 화면) 둘씩 나란히 */
+  .tw.over td.f{order:2; flex:1 1 300px; font-size:15px; align-self:flex-start}
+  .tw.over td.f.long{flex-basis:100%}
+  .tw.over td.f .th{display:block; font-size:12px; color:var(--muted); font-weight:600; margin-bottom:1px}
 </style>
 </head>
 <body>
 <div id="lock" class="lock"><div class="box">
   <div class="ico">📈</div>
   <h1>LifeOS 리포트</h1>
-  <div class="sub">미국증시 브리핑 · 아마존 순위 · APR 조사 보고서<br>본인 구글 계정으로 로그인합니다</div>
+  <div class="sub">미국증시 브리핑 · 아마존 순위 · APR 조사 보고서 · 주간 종합<br>본인 구글 계정으로 로그인합니다</div>
   <button id="btn-login">구글 계정으로 로그인</button>
   <button id="btn-retry" class="hidden">다시 시도</button>
   <div id="lock-st" class="st"></div>
@@ -164,7 +200,7 @@ td .th{display:none}
 
 <div id="app" class="wrap hidden">
   <nav class="tabs">
-    <a data-kind="brief">미국증시</a><a data-kind="amazon">아마존 순위</a><a data-kind="research">조사 보고서</a>
+    <a data-kind="brief">미국증시</a><a data-kind="amazon">아마존 순위</a><a data-kind="research">조사 보고서</a><a data-kind="weekly">주간 종합</a>
   </nav>
   <div class="bar"><span class="nav" id="bar-left"></span><a id="bar-list">지난 회차</a></div>
   <header class="top">
@@ -172,7 +208,9 @@ td .th{display:none}
     <h1 id="heading"></h1>
     <div class="sub" id="sub"></div>
   </header>
+  <nav class="jump hidden" id="jump" aria-label="절 바로가기"></nav>
   <div id="body"></div>
+  <div class="bar end hidden" id="bar-end"><span class="nav" id="end-left"></span><a id="end-list">지난 회차</a></div>
   <footer>
     <div>개인 기록용 자동 생성 페이지입니다. 투자 자문이 아닙니다.</div>
     <div><a id="bar-out" class="out">로그아웃</a></div>
@@ -185,7 +223,7 @@ td .th{display:none}
 <script>
 (function () {
   const $ = id => document.getElementById(id);
-  const KINDS = { brief: '미국증시 브리핑', amazon: 'medicube 아마존 5개국', research: 'APR 조사 보고서' };
+  const KINDS = { brief: '미국증시 브리핑', amazon: 'medicube 아마존 5개국', research: 'APR 조사 보고서', weekly: 'APR 주간 종합' };
   const WD = ['일', '월', '화', '수', '목', '금', '토'];
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -236,7 +274,7 @@ td .th{display:none}
   let seq = 0;           // 그리기 순번 — 뒤에 시작한 그리기가 있으면 앞의 것은 손을 뗀다
 
   function parseHash() {
-    const m = /^#(brief|amazon|research)(?:\/(list|\d{4}-\d{2}-\d{2}))?/.exec(location.hash);
+    const m = /^#(brief|amazon|research|weekly)(?:\/(list|\d{4}-\d{2}-\d{2}))?/.exec(location.hash);
     if (!m) return { kind: 'brief', date: null, list: false };
     return { kind: m[1], date: m[2] && m[2] !== 'list' ? m[2] : null, list: m[2] === 'list' };
   }
@@ -277,7 +315,8 @@ td .th{display:none}
           const keep = n === 'class' || (tag === 'A' && n === 'href' && /^https?:\/\//i.test(at.value.trim()));
           if (!keep) el.removeAttribute(at.name);
         });
-        if (tag === 'A') el.setAttribute('rel', 'noopener noreferrer');
+        // 출처 링크는 새 탭으로 연다 (I4) — 같은 탭으로 나갔다 돌아오면 목록·본문을 처음부터 다시 받았다
+        if (tag === 'A') { el.setAttribute('rel', 'noopener noreferrer'); if (el.hasAttribute('href')) el.setAttribute('target', '_blank'); }
       });
     })(doc.body);
     const frag = document.createDocumentFragment();
@@ -290,7 +329,7 @@ td .th{display:none}
   //   쌓는 표   : 칸이 넷 이상 + 첫 칸 말고 「글이 든 칸」(어느 줄이든 16자 이상 — 발행 쪽 td.mid 와 같은 기준)이 하나라도 있다
   //   그대로 둠 : 짧은 값만 든 표(지수·섹터·순위) · 줄마다 칸 수가 다른 표 · 칸이 셋 이하인 표
   //   다만 칸이 셋 이하라도 글 칸이 있는 표(.maybe)는 좁은 화면에서 「표로는 화면에 안 들어갈 때만」 쌓는다 — 아래 fitTables
-  //   접는 표   : 칸 넷 이상 쌓는 표 가운데 그 카드의 제목에 「실적 방향 종합」이 든 것 — 첫 줄만 펼쳐 둔다
+  //   접는 표   : 칸 넷 이상 쌓는 표 가운데 그 카드의 제목에 「실적 방향 종합」(조사 보고서 0절)이나 「신호 표」(주간 종합)가 든 것 — 첫 줄만 펼쳐 둔다
   const TEXT_CHARS = 16, STACK_COLS = 4, NARROW = 800;
   function shapeTables(root) {
     root.querySelectorAll('.tw > table').forEach(t => {
@@ -304,7 +343,7 @@ td .th{display:none}
       const tw = t.parentNode;
       const always = labels.length >= STACK_COLS;
       const card = tw.closest('section.card'), h2 = card && card.querySelector('h2');
-      const fold = always && !!h2 && /실적 방향 종합/.test(h2.textContent);
+      const fold = always && !!h2 && /실적 방향 종합|신호 표/.test(h2.textContent);
       tw.classList.add(always ? 'stack' : 'maybe');
       if (fold) tw.classList.add('fold');
       rows.forEach((r, ri) => {
@@ -326,13 +365,19 @@ td .th{display:none}
     });
     return root;
   }
-  // 칸 셋 이하의 글 표(.maybe): 좁은 화면에서 표로 그렸을 때 화면보다 넓으면 그 표만 쌓는다(띄어쓰기 없는 긴 낱말이 든 「항목 | 내용」·「구분 | 경쟁사 | 확인 내용」 표).
-  // 들어가면 표 그대로다. 화면 폭이 바뀌거나(폴드를 펴고 접을 때) 접혀 있던 「전체 보고서 보기」를 펼 때 다시 잰다 — 접힌 안쪽은 폭이 0 이라 잴 수 없다
+  // 표로 그렸을 때 화면에 들어가는지 재서, 안 들어가는 표만 쌓는다.
+  //   좁은 화면(800px 아래): 칸 넷 이상 글 표(.stack)는 CSS 가 늘 쌓는다. 칸 셋 이하 글 표(.maybe)는 안 들어갈 때만 stack 을 붙인다
+  //                          (띄어쓰기 없는 긴 낱말이 든 「항목 | 내용」·「구분 | 경쟁사 | 확인 내용」 표)
+  //   넓은 화면(800px 부터): 보통 표가 기본. 그래도 안 들어가는 표에만 over 를 붙여 같은 카드 모양으로 — 옆으로 잘리지 않게
+  // 화면 폭이 바뀌거나(폴드를 펴고 접을 때·태블릿을 돌릴 때) 접혀 있던 「전체 보고서 보기」를 펼 때 다시 잰다 — 접힌 안쪽은 폭이 0 이라 잴 수 없다
   function fitTables() {
     const narrow = window.innerWidth < NARROW;
-    $('body').querySelectorAll('.tw.maybe').forEach(tw => {
-      tw.classList.remove('stack');
-      if (narrow && tw.clientWidth && tw.scrollWidth > tw.clientWidth + 1) tw.classList.add('stack');
+    $('body').querySelectorAll('.tw.maybe, .tw.stack').forEach(tw => {
+      const maybe = tw.classList.contains('maybe');
+      if (maybe) tw.classList.remove('stack');
+      tw.classList.remove('over');
+      if (!tw.clientWidth || tw.scrollWidth <= tw.clientWidth + 1) return;
+      if (!narrow) tw.classList.add('over'); else if (maybe) tw.classList.add('stack');
     });
   }
   let fitT = 0;
@@ -364,13 +409,46 @@ td .th{display:none}
     $('retry').onclick = render;
   }
 
+  // 「최신」 옆에 며칠 전 글인지 (I5) — 오늘 것이면 붙이지 않는다. 날짜는 이 기기의 오늘과 견준다
+  function ago(date) {
+    const n = Math.round((new Date(new Date().toDateString()) - new Date(date + 'T00:00:00')) / 86400000);
+    return n === 1 ? '어제' : n >= 2 ? n + '일 전' : '';
+  }
+  function short(d) { const dt = new Date(d + 'T00:00:00'); return (dt.getMonth() + 1) + '/' + dt.getDate(); }
+  // 위 줄(bar-left)과 본문 끝 줄(end-left, I4)을 같이 그린다. 끝 줄에는 옆 회차의 날짜를 작게 붙인다
   function drawBar(kind, date, list) {
     const pos = list.findIndex(it => it.date === date);
-    if (pos < 0) { $('bar-left').textContent = ''; return; }
+    if (pos < 0) { $('bar-left').textContent = ''; $('end-left').textContent = ''; return; }
+    const prev = pos < list.length - 1 ? list[pos + 1].date : null, next = pos > 0 ? list[pos - 1].date : null;
+    const a = ago(date);
+    const now = '<span class="now">최신' + (a ? '<span class="ago">· ' + a + '</span>' : '') + '</span>';
     $('bar-left').innerHTML =
-      (pos < list.length - 1 ? '<a href="#' + kind + '/' + list[pos + 1].date + '">‹ 이전</a>' : '') +
-      (pos > 0 ? '<a href="#' + kind + '/' + list[pos - 1].date + '">다음 ›</a>' : '<span class="now">최신</span>');
+      (prev ? '<a href="#' + kind + '/' + prev + '">‹ 이전</a>' : '') +
+      (next ? '<a href="#' + kind + '/' + next + '">다음 ›</a>' : now);
+    $('end-left').innerHTML =
+      (prev ? '<a href="#' + kind + '/' + prev + '">‹ 이전<span class="d">' + short(prev) + '</span></a>' : '') +
+      (next ? '<a href="#' + kind + '/' + next + '"><span class="d l">' + short(next) + '</span>다음 ›</a>' : now);
   }
+
+  // 절 바로가기 줄 (I4) — 본문의 카드가 셋 이상일 때 그 제목들을 한 줄로. 누르면 그 카드로 내려간다
+  function drawJump() {
+    const j = $('jump'); j.textContent = '';
+    const cards = Array.from($('body').children).filter(el => el.matches && el.matches('section.card'))
+      .map(el => { const h = el.querySelector(':scope > h2') || el.querySelector(':scope > details > summary'); return h ? [el, h.textContent.trim()] : null; }).filter(Boolean);
+    if (cards.length < 3) { j.classList.add('hidden'); return; }
+    cards.forEach(pair => {
+      // 「0. 실적 방향 종합 (대상 분기 …)」 → 「0. 실적 방향 종합」, 「종합 의견 ※판단」 → 「종합 의견」, 「전체 보고서 보기」 → 「전체 보고서」
+      let t = pair[1].replace(/s*[（(].*$/, '').replace(/s*※.*$/, '').replace(/ 보기$/, '').trim() || pair[1];
+      if (t.length > 16) t = t.slice(0, 15) + '…';
+      const a = document.createElement('a');
+      a.textContent = t; a.tabIndex = 0; a.setAttribute('role', 'button');
+      a.onclick = () => pair[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      a.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); a.onclick(); } };
+      j.appendChild(a);
+    });
+    j.classList.remove('hidden'); j.scrollLeft = 0;
+  }
+  function hideExtras() { $('jump').classList.add('hidden'); $('jump').textContent = ''; $('bar-end').classList.add('hidden'); }
 
   async function render() {
     const my = ++seq;
@@ -378,6 +456,7 @@ td .th{display:none}
     $('app').dataset.kind = cur.kind;   // 종류별 모양(CSS 의 .wrap[data-kind=…])
     document.querySelectorAll('nav.tabs a').forEach(a => a.classList.toggle('on', a.dataset.kind === cur.kind));
     note('<p class="flat">불러오는 중…</p>');
+    hideExtras();
     $('kicker').textContent = KINDS[cur.kind]; $('heading').textContent = ''; $('sub').textContent = '';
     $('bar-left').textContent = '';
     let list;
@@ -391,7 +470,8 @@ td .th{display:none}
       note('<ul class="arch">' + list.map(it =>
         '<li><a href="#' + cur.kind + '/' + it.date + '">' + esc(it.heading || fmt(it.date)) +
         (it.label ? '<span class="lbl">' + esc(it.label) + '</span>' : '') +
-        '<span class="d">' + it.date + '</span></a></li>').join('') + '</ul>');
+        '<span class="d">' + it.date + '</span>' +
+        (it.headline ? '<span class="hl">' + esc(String(it.headline).replace(/\*\*/g, '')) + '</span>' : '') + '</a></li>').join('') + '</ul>');   // 옛 회차의 요약엔 굵게 표시(**)가 글자로 남아 있다
       return;
     }
     let date = cur.date;
@@ -417,7 +497,7 @@ td .th{display:none}
     try { html = await loadBody(cur.kind, date, meta.at); }
     catch (e) { if (my === seq) showError('본문', e); return; }
     if (my !== seq) return;
-    if (html) { setBody(shapeTables(clean(html))); fitTables(); } else note('<p>본문이 없습니다.</p>');
+    if (html) { setBody(shapeTables(clean(html))); fitTables(); drawJump(); $('bar-end').classList.remove('hidden'); } else note('<p>본문이 없습니다.</p>');
     window.scrollTo(0, 0);
   }
 
@@ -437,18 +517,25 @@ td .th{display:none}
     // 「최신」이나 목록을 보고 있었으면 새로 그린다. 특정 회차를 읽는 중이면 화면은 두고(읽던 자리 유지) 이전·다음 줄만 맞춘다
     if (p.list || !p.date) render(); else drawBar(kind, p.date, list);
   }
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refreshIfStale(); });
+  // 다시 보였을 때 「최신 · 며칠 전」도 맞춘다 — 탭을 열어 둔 채 날이 바뀌면 어제 글이 그냥 「최신」으로 남는다
+  function redrawBar() {
+    const p = parseHash(), list = index[p.kind];
+    if ($('app').classList.contains('hidden') || p.list || !list || !list.length || $('bar-end').classList.contains('hidden')) return;
+    drawBar(p.kind, p.date || list[0].date, list);
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { redrawBar(); refreshIfStale(); } });
   window.addEventListener('pageshow', e => { if (e.persisted) refreshIfStale(); });
 
   document.querySelectorAll('nav.tabs a').forEach(a => a.onclick = () => go(a.dataset.kind));
-  $('bar-list').onclick = () => go(cur.kind, null, true);
+  $('bar-list').onclick = $('end-list').onclick = () => go(cur.kind, null, true);
   window.addEventListener('hashchange', render);
 
   // 로그아웃: 받아 둔 목록·본문과 화면을 비운다 (전엔 화면만 가려서 그 탭에 본문이 남았고, 같은 탭에서 다른 계정으로 로그인하면 보였다)
   function wipe() {
     seq++;
     [index, indexAt, bodies].forEach(o => Object.keys(o).forEach(k => delete o[k]));
-    ['body', 'heading', 'sub', 'kicker', 'bar-left'].forEach(id => { $(id).textContent = ''; });
+    ['body', 'heading', 'sub', 'kicker', 'bar-left', 'end-left'].forEach(id => { $(id).textContent = ''; });
+    hideExtras();
   }
 
   auth.onAuthStateChanged(async user => {
